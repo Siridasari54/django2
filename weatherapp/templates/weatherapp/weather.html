@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+</head>
+
+<body>
+
+<h2>Weather Application</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="Enter city name">
+    <button type="submit">Get Weather</button>
+</form>
+
+{% if error %}
+<h3>{{ error }}</h3>
+{% endif %}
+
+{% if data %}
+<h3>City: {{ data.city }}</h3>
+
+<p>Temperature: {{ data.temperature }} °C</p>
+
+<p>Humidity: {{ data.humidity }} %</p>
+
+<p>Wind Speed: {{ data.wind }} m/s</p>
+
+<p>Description: {{ data.description }}</p>
+
+{% endif %}
+
+</body>
+</html>
